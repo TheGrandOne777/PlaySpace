@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlaySpace Dev</title>
+    <title>PlaySpace Dev - PlayCode Studio</title>
 
     <style>
         * {
@@ -20,7 +20,14 @@
             overflow-x: hidden;
         }
 
-        /* Space background */
+        button, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
         .stars {
             position: fixed;
             inset: 0;
@@ -33,7 +40,6 @@
             opacity: 0.35;
         }
 
-        /* Decorative planets */
         .planet {
             position: fixed;
             border-radius: 50%;
@@ -47,7 +53,6 @@
             right: 5%;
             top: 22%;
             background: linear-gradient(135deg, #f5d59b, #a87542);
-            box-shadow: 0 0 30px #c69b6c55;
         }
 
         .saturn::after {
@@ -68,11 +73,8 @@
             left: 2%;
             bottom: 12%;
             background: repeating-linear-gradient(
-                0deg,
-                #bd8964,
-                #bd8964 12px,
-                #e2bc91 13px,
-                #e2bc91 24px
+                0deg, #bd8964, #bd8964 12px,
+                #e2bc91 13px, #e2bc91 24px
             );
         }
 
@@ -92,7 +94,6 @@
             background: radial-gradient(circle at 30% 30%, #c0f4ee, #438c9a);
         }
 
-        /* Top navigation */
         header {
             background: #0b2042;
             border-bottom: 1px solid #24436c;
@@ -100,7 +101,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: relative;
         }
 
         .logo {
@@ -118,26 +118,31 @@
             font-size: 14px;
         }
 
-        /* File menu */
         .file-menu {
             background: #10294c;
             padding: 12px 5%;
             display: flex;
-            gap: 25px;
+            gap: 22px;
             border-bottom: 1px solid #24436c;
             color: #b9d5f5;
             font-size: 14px;
         }
 
-        .file-menu span {
-            cursor: pointer;
+        .file-menu button {
+            background: none;
+            border: none;
+            color: inherit;
+            padding: 0;
         }
 
-        /* Main content */
+        .file-menu button:hover {
+            color: white;
+        }
+
         main {
-            width: 90%;
-            max-width: 1250px;
-            margin: 35px auto;
+            width: 94%;
+            max-width: 1450px;
+            margin: 30px auto;
             position: relative;
         }
 
@@ -169,11 +174,10 @@
             font-size: 14px;
         }
 
-        /* Repository tabs */
         .tabs {
             display: flex;
             gap: 25px;
-            margin-top: 30px;
+            margin-top: 25px;
             border-bottom: 1px solid #29476c;
             overflow-x: auto;
         }
@@ -183,6 +187,7 @@
             color: #a9c6e8;
             white-space: nowrap;
             font-size: 14px;
+            text-decoration: none;
         }
 
         .tab.active {
@@ -190,12 +195,12 @@
             border-bottom: 2px solid #55aaff;
         }
 
-        /* Workspace */
-        .workspace {
+        .studio {
+            margin-top: 22px;
             display: grid;
-            grid-template-columns: 260px 1fr;
-            margin-top: 25px;
-            gap: 20px;
+            grid-template-columns: 225px minmax(0, 1fr);
+            gap: 16px;
+            align-items: start;
         }
 
         .panel {
@@ -206,16 +211,16 @@
         }
 
         .panel-heading {
-            padding: 15px;
+            padding: 14px;
             border-bottom: 1px solid #28466d;
             font-weight: bold;
             font-size: 14px;
         }
 
         .file-list {
-            padding: 15px;
+            padding: 12px;
             color: #a9c8eb;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .file-list p {
@@ -223,29 +228,252 @@
             margin: 0;
         }
 
-        .empty-space {
-            min-height: 310px;
+        .file-list button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            color: #a9c8eb;
+            padding: 9px 5px;
+            border-radius: 5px;
+        }
+
+        .file-list button:hover {
+            background: #19365e;
+            color: white;
+        }
+
+        .file-list .selected {
+            background: #19365e;
+            color: white;
+        }
+
+        .editor-panel {
+            min-width: 0;
+        }
+
+        .editor-toolbar {
+            padding: 12px 15px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-            padding: 25px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #28466d;
         }
 
-        .empty-space h2 {
-            color: #b8d9ff;
-            font-size: 21px;
-        }
-
-        .empty-space p {
-            color: #819fbe;
+        .filename {
             font-size: 14px;
-            line-height: 1.6;
+            color: #d5e7ff;
+            font-weight: bold;
         }
 
-        .code-icon {
-            font-size: 48px;
-            margin-bottom: 10px;
+        .toolbar-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-button {
+            border: 1px solid #47678d;
+            background: #19365e;
+            color: #d9eaff;
+            border-radius: 5px;
+            padding: 8px 13px;
+            font-size: 12px;
+        }
+
+        .action-button:hover {
+            background: #284c78;
+        }
+
+        .run-button {
+            background: #167447;
+            border-color: #23965f;
+            color: white;
+        }
+
+        .run-button:hover {
+            background: #208b57;
+        }
+
+        .stop-button {
+            background: #71343b;
+            border-color: #a44b56;
+            color: white;
+        }
+
+        .editor {
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr);
+            background: #080f20;
+            min-height: 330px;
+            overflow: hidden;
+        }
+
+        .line-numbers {
+            padding: 16px 10px;
+            text-align: right;
+            color: #61738e;
+            font: 14px/1.8 Consolas, monospace;
+            white-space: pre;
+            user-select: none;
+            border-right: 1px solid #1d2c43;
+        }
+
+        .code-area {
+            position: relative;
+            min-width: 0;
+        }
+
+        .highlight-layer,
+        #codeInput {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 16px;
+            border: 0;
+            font: 14px/1.8 Consolas, monospace;
+            letter-spacing: normal;
+            white-space: pre;
+            overflow: auto;
+            tab-size: 4;
+        }
+
+        .highlight-layer {
+            pointer-events: none;
+            color: #e6f1ff;
+        }
+
+        #codeInput {
+            resize: vertical;
+            min-height: 330px;
+            background: transparent;
+            color: transparent;
+            caret-color: white;
+            outline: none;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #codeInput::selection {
+            background: #49658b88;
+        }
+
+        .kw-purple { color: #bd83ff; }
+        .kw-green { color: #45dc85; }
+        .kw-red { color: #ff7373; }
+        .kw-orange { color: #ffad62; }
+        .kw-blue { color: #71aaff; }
+        .kw-yellow { color: #ffe16a; }
+        .kw-cyan { color: #52d9e8; }
+        .number { color: #e8ca83; }
+        .hash { color: #d9a6ff; }
+
+        .editor-status {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 9px 14px;
+            background: #10294c;
+            color: #94b3d6;
+            font-size: 11px;
+        }
+
+        .lower-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .output-content {
+            padding: 14px;
+            min-height: 115px;
+            font: 12px/1.7 Consolas, monospace;
+            color: #b9d5f5;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .problem-content {
+            padding: 14px;
+            min-height: 115px;
+            font-size: 12px;
+            color: #a9c8eb;
+            line-height: 1.7;
+        }
+
+        .problem-error {
+            color: #ff8585;
+        }
+
+        .problem-success {
+            color: #62df9a;
+        }
+
+        .problem-warning {
+            color: #f3ce70;
+        }
+
+        .learning-panel {
+            margin-top: 15px;
+        }
+
+        .learning-content {
+            padding: 15px;
+            color: #a9c8eb;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .learning-content h3 {
+            color: #dcecff;
+            font-size: 14px;
+        }
+
+        .learning-content code {
+            color: #a9d5ff;
+            background: #07152f;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        .example-button {
+            border: 1px solid #47678d;
+            background: #19365e;
+            color: white;
+            border-radius: 5px;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .example-button:hover {
+            background: #284c78;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 13px 15px;
+            border-top: 1px solid #28466d;
+            font-size: 11px;
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
         }
 
         footer {
@@ -255,17 +483,35 @@
             font-size: 12px;
         }
 
-        @media (max-width: 700px) {
-            .workspace {
+        #openFile {
+            display: none;
+        }
+
+        @media (max-width: 850px) {
+            .studio {
                 grid-template-columns: 1fr;
             }
 
+            .file-explorer {
+                order: 2;
+            }
+
+            .lower-panels {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
             .file-menu {
                 gap: 15px;
             }
 
             .saturn, .jupiter, .neptune, .uranus {
-                opacity: 0.35;
+                opacity: 0.25;
+            }
+
+            .editor-toolbar {
+                align-items: flex-start;
             }
         }
     </style>
@@ -273,76 +519,553 @@
 
 <body>
 
-    <div class="stars"></div>
+<div class="stars"></div>
+<div class="planet saturn"></div>
+<div class="planet jupiter"></div>
+<div class="planet neptune"></div>
+<div class="planet uranus"></div>
 
-    <div class="planet saturn"></div>
-    <div class="planet jupiter"></div>
-    <div class="planet neptune"></div>
-    <div class="planet uranus"></div>
+<header>
+    <div class="logo">Play<span>Space</span></div>
+    <div class="account">Developer Workspace</div>
+</header>
 
-    <header>
-        <div class="logo">Play<span>Space</span></div>
-        <div class="account">Developer Workspace</div>
-    </header>
+<nav class="file-menu">
+    <button onclick="newFile()">File</button>
+    <button onclick="clearEditor()">Edit</button>
+    <button onclick="focusEditor()">View</button>
+    <button onclick="showHelp()">Help</button>
+    <a href="index.html" style="color:inherit;text-decoration:none;">Home</a>
+</nav>
 
-    <nav class="file-menu">
-        <span>File</span>
-        <span>Edit</span>
-        <span>View</span>
-        <span>Help</span>
+<main>
+
+    <section class="repository">
+        <div>
+            <h1>My Projects <span class="private-label">Private</span></h1>
+            <p class="description">
+                Welcome to your PlaySpace development workspace.
+            </p>
+        </div>
+    </section>
+
+    <nav class="tabs">
+        <a class="tab active" href="#studio">PlayCode</a>
+        <a class="tab" href="#learning">Learn</a>
+        <a class="tab" href="#problems">Problems</a>
     </nav>
 
-    <main>
+    <section class="studio" id="studio">
 
-        <section class="repository">
-            <div>
-                <h1>My Projects <span class="private-label">Private</span></h1>
-                <p class="description">
-                    Welcome to your PlaySpace development workspace.
+        <aside class="panel file-explorer">
+            <div class="panel-heading">File Explorer</div>
+
+            <div class="file-list">
+                <p>📁 My Projects</p>
+                <button class="selected" onclick="newFile()">📄 Untitled.play</button>
+                <button onclick="loadExample()">📄 Example.play</button>
+                <p style="color:#718eaf;font-size:11px;">
+                    Your project files will appear here.
                 </p>
             </div>
-        </section>
+        </aside>
 
-        <nav class="tabs">
-            <div class="tab active">Code</div>
-            <div class="tab">Issues</div>
-            <div class="tab">Projects</div>
-            <div class="tab">Settings</div>
-        </nav>
+        <section class="panel editor-panel">
 
-        <section class="workspace">
+            <div class="editor-toolbar">
+                <div class="filename" id="filename">Untitled.play</div>
 
-            <div class="panel">
-                <div class="panel-heading">File Explorer</div>
+                <div class="toolbar-buttons">
+                    <button class="action-button" onclick="openFilePicker()">
+                        Open
+                    </button>
 
-                <div class="file-list">
-                    <p>📁 My Projects</p>
-                    <p>📄 No files yet</p>
+                    <button class="action-button" onclick="saveFile()">
+                        Save
+                    </button>
+
+                    <button class="action-button stop-button" onclick="stopCode()">
+                        Stop
+                    </button>
+
+                    <button class="action-button run-button" onclick="runCode()">
+                        ▶ Run
+                    </button>
                 </div>
             </div>
 
-            <div class="panel">
-                <div class="panel-heading">Workspace</div>
+            <input type="file" id="openFile" accept=".play,.txt">
 
-                <div class="empty-space">
-                    <div>
-                        <div class="code-icon">⌘</div>
-                        <h2>Your workspace awaits!</h2>
-                        <p>
-                            Your projects and PlayCode files
-                            will appear here.
-                        </p>
-                    </div>
+            <div class="editor">
+                <div class="line-numbers" id="lineNumbers">1</div>
+
+                <div class="code-area">
+                    <pre class="highlight-layer" id="highlightLayer"></pre>
+
+                    <textarea
+                        id="codeInput"
+                        spellcheck="false"
+                        autocapitalize="off"
+                        autocomplete="off"
+                        placeholder="Write your PlayCode here..."
+                        aria-label="PlayCode editor"
+                    ></textarea>
                 </div>
+            </div>
+
+            <div class="editor-status">
+                <span id="editorMessage">Ready</span>
+                <span id="lineCount">Lines: 1</span>
+                <span>Language: PlayCode</span>
+            </div>
+
+            <div class="legend">
+                <span><i class="dot" style="background:#bd83ff"></i> Starter / Stop / Actions / Features</span>
+                <span><i class="dot" style="background:#45dc85"></i> Delay / Objects / Data folders</span>
+                <span><i class="dot" style="background:#ff7373"></i> Repeat</span>
+                <span><i class="dot" style="background:#ffad62"></i> Functions</span>
+                <span><i class="dot" style="background:#71aaff"></i> Settings</span>
+                <span><i class="dot" style="background:#ffe16a"></i> Sync</span>
+                <span><i class="dot" style="background:#52d9e8"></i> Mathematics (proposed)</span>
             </div>
 
         </section>
 
-    </main>
+    </section>
 
-    <footer>
-        PLAYSPACE DEV · EXPLORE · CREATE · PLAY
-    </footer>
+    <section class="lower-panels">
+
+        <div class="panel">
+            <div class="panel-heading">Output</div>
+            <div class="output-content" id="output">
+                Your program's test results will appear here.
+            </div>
+        </div>
+
+        <div class="panel" id="problems">
+            <div class="panel-heading">Problems</div>
+            <div class="problem-content" id="problemsContent">
+                No tests have been run yet.
+            </div>
+        </div>
+
+    </section>
+
+    <section class="panel learning-panel" id="learning">
+        <div class="panel-heading">PlayCode Learning Centre</div>
+
+        <div class="learning-content">
+            <h3>Welcome to PlayCode!</h3>
+
+            <p>
+                PlayCode is the programming language developed for PlaySpace.
+                Use this editor to experiment with its syntax.
+            </p>
+
+            <h3>Established commands</h3>
+
+            <p><code>str</code> — Starts an instruction sequence.</p>
+            <p><code>de 0._ mil/sec</code> — Introduces a delay.</p>
+            <p><code>rep *__</code> — Repeats an action.</p>
+            <p><code>end</code> — Ends an instruction sequence.</p>
+            <p><code>func Name</code> — Declares a function.</p>
+            <p><code>sett Name_100</code> — Creates a setting.</p>
+            <p><code>obj_Chest #243</code> — Declares an object.</p>
+            <p><code>folder_Chest</code> — Identifies its Data folder.</p>
+
+            <h3>Other systems in development</h3>
+
+            <p>
+                Actions, Features, Synchronisation, Mathematics and
+                detailed Data-folder syntax are still being refined.
+                Their full execution rules are not implemented yet.
+            </p>
+
+            <button class="example-button" onclick="loadExample()">
+                Load example program
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    PLAYSPACE DEV · EXPLORE · CREATE · PLAY
+</footer>
+
+<script>
+    const editor = document.getElementById("codeInput");
+    const highlightLayer = document.getElementById("highlightLayer");
+    const lineNumbers = document.getElementById("lineNumbers");
+
+    const output = document.getElementById("output");
+    const problems = document.getElementById("problemsContent");
+    const editorMessage = document.getElementById("editorMessage");
+    const lineCount = document.getElementById("lineCount");
+
+    let currentFilename = "Untitled.play";
+    let running = false;
+
+    function escapeHTML(text) {
+        return text.replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+    function highlightCode(code) {
+        const escaped = escapeHTML(code);
+
+        return escaped.replace(
+            /\b(str|end|de|rep|func|sett|sync|act|link|fea|access|obj|folder|math)\b|#[0-9]+|\b[0-9]+(?:\.[0-9]+)?\b/g,
+            token => {
+                const colours = {
+                    str: "kw-purple",
+                    end: "kw-purple",
+                    act: "kw-purple",
+                    fea: "kw-purple",
+                    de: "kw-green",
+                    obj: "kw-green",
+                    folder: "kw-green",
+                    rep: "kw-red",
+                    func: "kw-orange",
+                    sett: "kw-blue",
+                    sync: "kw-yellow",
+                    link: "kw-green",
+                    access: "kw-orange",
+                    math: "kw-cyan"
+                };
+
+                if (colours[token]) {
+                    return `<span class="${colours[token]}">${token}</span>`;
+                }
+
+                if (/^#[0-9]+$/.test(token)) {
+                    return `<span class="hash">${token}</span>`;
+                }
+
+                return `<span class="number">${token}</span>`;
+            }
+        ) + "\n";
+    }
+
+    function updateEditor() {
+        const code = editor.value;
+
+        highlightLayer.innerHTML = highlightCode(code);
+
+        const totalLines = Math.max(1, code.split("\n").length);
+
+        lineNumbers.textContent = Array.from(
+            { length: totalLines },
+            (_, index) => index + 1
+        ).join("\n");
+
+        lineCount.textContent = "Lines: " + totalLines;
+
+        highlightLayer.scrollTop = editor.scrollTop;
+        highlightLayer.scrollLeft = editor.scrollLeft;
+    }
+
+    editor.addEventListener("input", updateEditor);
+
+    editor.addEventListener("scroll", () => {
+        highlightLayer.scrollTop = editor.scrollTop;
+        highlightLayer.scrollLeft = editor.scrollLeft;
+
+        lineNumbers.scrollTop = editor.scrollTop;
+    });
+
+    editor.addEventListener("keydown", event => {
+        if (event.key === "Tab") {
+            event.preventDefault();
+
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+
+            editor.setRangeText(
+                "    ",
+                start,
+                end,
+                "end"
+            );
+
+            updateEditor();
+        }
+    });
+
+    function setFilename(name) {
+        currentFilename = name;
+        document.getElementById("filename").textContent = name;
+    }
+
+    function newFile() {
+        if (editor.value.trim() &&
+            !confirm("Create a new file? Unsaved changes will be lost.")) {
+            return;
+        }
+
+        editor.value = "";
+        setFilename("Untitled.play");
+        output.textContent = "New PlayCode file created.";
+        problems.textContent = "No tests have been run yet.";
+        editorMessage.textContent = "New file";
+        updateEditor();
+        editor.focus();
+    }
+
+    function clearEditor() {
+        editor.value = "";
+        updateEditor();
+        editor.focus();
+        editorMessage.textContent = "Editor cleared";
+    }
+
+    function focusEditor() {
+        editor.focus();
+    }
+
+    function showHelp() {
+        document.getElementById("learning").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function openFilePicker() {
+        document.getElementById("openFile").click();
+    }
+
+    document.getElementById("openFile").addEventListener("change", event => {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            editor.value = reader.result;
+            setFilename(file.name);
+            updateEditor();
+            editorMessage.textContent = "File opened";
+            problems.textContent = "Run the program to test it.";
+        };
+
+        reader.readAsText(file);
+        event.target.value = "";
+    });
+
+    function saveFile() {
+        const blob = new Blob(
+            [editor.value],
+            { type: "text/plain" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = currentFilename.endsWith(".play")
+            ? currentFilename
+            : currentFilename + ".play";
+
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+        editorMessage.textContent = "File downloaded";
+    }
+
+    function addProblem(message, type = "error") {
+        const item = document.createElement("p");
+        item.className = type === "error"
+            ? "problem-error"
+            : type === "warning"
+                ? "problem-warning"
+                : "problem-success";
+
+        item.textContent = message;
+        problems.appendChild(item);
+    }
+
+    function runCode() {
+        const code = editor.value;
+        const lines = code.split("\n");
+
+        problems.textContent = "";
+        output.textContent = "";
+
+        if (!code.trim()) {
+            addProblem("The editor is empty. Write some PlayCode first.");
+            editorMessage.textContent = "Test failed";
+            return;
+        }
+
+        let errors = 0;
+        let warnings = 0;
+        const recognised = [];
+
+        const commands = [
+            "str", "end", "de", "rep", "func",
+            "sett", "sync", "act", "link", "fea",
+            "access", "obj", "folder", "math"
+        ];
+
+        const firstCommand = lines.find(line => line.trim() !== "");
+        const lastCommand = [...lines].reverse().find(
+            line => line.trim() !== ""
+        );
+
+        if (firstCommand.trim() !== "str") {
+            errors++;
+            addProblem("Syntax Error: The instruction sequence should begin with 'str'.");
+        }
+
+        if (lastCommand.trim() !== "end") {
+            errors++;
+            addProblem("Syntax Error: The instruction sequence should end with 'end'.");
+        }
+
+        if (lines.filter(line => line.trim() === "str").length > 1) {
+            errors++;
+            addProblem("Syntax Error: Multiple Starter commands were found.");
+        }
+
+        if (lines.filter(line => line.trim() === "end").length > 1) {
+            errors++;
+            addProblem("Syntax Error: Multiple Stop commands were found.");
+        }
+
+        lines.forEach((originalLine, index) => {
+            const line = originalLine.trim();
+
+            if (!line) return;
+
+            const lineNumber = index + 1;
+
+            if (commands.includes(line)) {
+                recognised.push(line);
+                return;
+            }
+
+            if (/^de\s+[0-9]+(?:\.[0-9]+)?\s+mil\/sec$/.test(line)) {
+                recognised.push("Delay");
+                return;
+            }
+
+            if (/^rep\s+\*[0-9]+$/.test(line)) {
+                recognised.push("Repeat");
+                return;
+            }
+
+            if (/^func\s+[A-Za-z_][A-Za-z0-9_ ]*$/.test(line)) {
+                recognised.push("Function declaration");
+                return;
+            }
+
+            if (/^sett\s+[A-Za-z_][A-Za-z0-9_]*_-?[0-9]+(?:\.[0-9]+)?$/.test(line)) {
+                recognised.push("Setting declaration");
+                return;
+            }
+
+            if (/^obj_[A-Za-z_][A-Za-z0-9_]*\s+#[0-9]+$/.test(line)) {
+                recognised.push("Object declaration");
+                return;
+            }
+
+            if (/^folder_[A-Za-z_][A-Za-z0-9_]*$/.test(line)) {
+                recognised.push("Data folder declaration");
+                return;
+            }
+
+            if (line === "str" || line === "end") {
+                return;
+            }
+
+            const draftCommands = /^(sync|act|link|fea|access|math)\b/;
+
+            if (draftCommands.test(line)) {
+                warnings++;
+                addProblem(
+                    `Line ${lineNumber}: This system is still being refined. Its syntax is not fully validated yet.`,
+                    "warning"
+                );
+                recognised.push("Unfinished system instruction");
+                return;
+            }
+
+            if (/^(str|end|de|rep|func|sett|obj|folder)\b/.test(line)) {
+                errors++;
+                addProblem(
+                    `Line ${lineNumber}: Invalid instruction format: ${line}`
+                );
+                return;
+            }
+
+            errors++;
+            addProblem(
+                `Line ${lineNumber}: Unrecognised instruction: ${line}`
+            );
+        });
+
+        if (errors === 0) {
+            addProblem(
+                "No syntax errors found in the currently supported instructions.",
+                "success"
+            );
+
+            if (warnings > 0) {
+                addProblem(
+                    `${warnings} unfinished instruction(s) need further development.`,
+                    "warning"
+                );
+            }
+
+            output.textContent =
+                "PlayCode test completed.\n\n" +
+                "Recognised instructions:\n" +
+                recognised.map(item => "• " + item).join("\n") +
+                "\n\nNote: This version checks syntax. It does not yet execute game actions.";
+            
+            editorMessage.textContent = "Test successful";
+        } else {
+            output.textContent =
+                "PlayCode test failed.\n" +
+                errors + " error(s) found.\n" +
+                warnings + " warning(s) found.\n\n" +
+                "Fix the problems and run the test again.";
+
+            editorMessage.textContent = "Test failed";
+        }
+    }
+
+    function stopCode() {
+        running = false;
+        output.textContent = "Testing stopped.";
+        editorMessage.textContent = "Stopped";
+    }
+
+    function loadExample() {
+        editor.value =
+`str
+func Walk
+end`;
+
+        setFilename("Example.play");
+        updateEditor();
+
+        output.textContent = "Example loaded. Press Run to test it.";
+        problems.textContent = "Ready to test.";
+        editorMessage.textContent = "Example loaded";
+
+        editor.focus();
+    }
+
+    updateEditor();
+</script>
 
 </body>
 </html>
