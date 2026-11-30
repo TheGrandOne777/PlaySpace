@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlaySpace Dev</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #07152f;
+            color: #e6f1ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Space background */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(white 1px, transparent 1px),
+                radial-gradient(#8bbcff 1px, transparent 1px);
+            background-size: 75px 75px, 115px 115px;
+            background-position: 0 0, 35px 40px;
+            opacity: 0.35;
+        }
+
+        /* Decorative planets */
+        .planet {
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .saturn {
+            width: 75px;
+            height: 75px;
+            right: 5%;
+            top: 22%;
+            background: linear-gradient(135deg, #f5d59b, #a87542);
+            box-shadow: 0 0 30px #c69b6c55;
+        }
+
+        .saturn::after {
+            content: "";
+            position: absolute;
+            width: 115px;
+            height: 28px;
+            border: 5px solid #d9b77c;
+            border-radius: 50%;
+            left: -25px;
+            top: 22px;
+            transform: rotate(-25deg);
+        }
+
+        .jupiter {
+            width: 95px;
+            height: 95px;
+            left: 2%;
+            bottom: 12%;
+            background: repeating-linear-gradient(
+                0deg,
+                #bd8964,
+                #bd8964 12px,
+                #e2bc91 13px,
+                #e2bc91 24px
+            );
+        }
+
+        .neptune {
+            width: 65px;
+            height: 65px;
+            right: 8%;
+            bottom: 8%;
+            background: radial-gradient(circle at 30% 30%, #8bbcff, #174d9b);
+        }
+
+        .uranus {
+            width: 55px;
+            height: 55px;
+            left: 8%;
+            top: 18%;
+            background: radial-gradient(circle at 30% 30%, #c0f4ee, #438c9a);
+        }
+
+        /* Top navigation */
+        header {
+            background: #0b2042;
+            border-bottom: 1px solid #24436c;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #8bcaff;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .account {
+            color: #a9c9ed;
+            font-size: 14px;
+        }
+
+        /* File menu */
+        .file-menu {
+            background: #10294c;
+            padding: 12px 5%;
+            display: flex;
+            gap: 25px;
+            border-bottom: 1px solid #24436c;
+            color: #b9d5f5;
+            font-size: 14px;
+        }
+
+        .file-menu span {
+            cursor: pointer;
+        }
+
+        /* Main content */
+        main {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto;
+            position: relative;
+        }
+
+        .repository {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .repository h1 {
+            font-size: 27px;
+            margin: 0;
+        }
+
+        .private-label {
+            font-size: 11px;
+            border: 1px solid #52749b;
+            padding: 4px 9px;
+            border-radius: 20px;
+            color: #b8d8fa;
+            margin-left: 8px;
+        }
+
+        .description {
+            color: #91afd2;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* Repository tabs */
+        .tabs {
+            display: flex;
+            gap: 25px;
+            margin-top: 30px;
+            border-bottom: 1px solid #29476c;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 13px 3px;
+            color: #a9c6e8;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            color: white;
+            border-bottom: 2px solid #55aaff;
+        }
+
+        /* Workspace */
+        .workspace {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            margin-top: 25px;
+            gap: 20px;
+        }
+
+        .panel {
+            background: #0d2242;
+            border: 1px solid #28466d;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .panel-heading {
+            padding: 15px;
+            border-bottom: 1px solid #28466d;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .file-list {
+            padding: 15px;
+            color: #a9c8eb;
+            font-size: 14px;
+        }
+
+        .file-list p {
+            padding: 9px 5px;
+            margin: 0;
+        }
+
+        .empty-space {
+            min-height: 310px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .empty-space h2 {
+            color: #b8d9ff;
+            font-size: 21px;
+        }
+
+        .empty-space p {
+            color: #819fbe;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .code-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #6685aa;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .file-menu {
+                gap: 15px;
+            }
+
+            .saturn, .jupiter, .neptune, .uranus {
+                opacity: 0.35;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars"></div>
+
+    <div class="planet saturn"></div>
+    <div class="planet jupiter"></div>
+    <div class="planet neptune"></div>
+    <div class="planet uranus"></div>
+
+    <header>
+        <div class="logo">Play<span>Space</span></div>
+        <div class="account">Developer Workspace</div>
+    </header>
+
+    <nav class="file-menu">
+        <span>File</span>
+        <span>Edit</span>
+        <span>View</span>
+        <span>Help</span>
+    </nav>
+
+    <main>
+
+        <section class="repository">
+            <div>
+                <h1>My Projects <span class="private-label">Private</span></h1>
+                <p class="description">
+                    Welcome to your PlaySpace development workspace.
+                </p>
+            </div>
+        </section>
+
+        <nav class="tabs">
+            <div class="tab active">Code</div>
+            <div class="tab">Issues</div>
+            <div class="tab">Projects</div>
+            <div class="tab">Settings</div>
+        </nav>
+
+        <section class="workspace">
+
+            <div class="panel">
+                <div class="panel-heading">File Explorer</div>
+
+                <div class="file-list">
+                    <p>📁 My Projects</p>
+                    <p>📄 No files yet</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">Workspace</div>
+
+                <div class="empty-space">
+                    <div>
+                        <div class="code-icon">⌘</div>
+                        <h2>Your workspace awaits!</h2>
+                        <p>
+                            Your projects and PlayCode files
+                            will appear here.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        PLAYSPACE DEV · EXPLORE · CREATE · PLAY
+    </footer>
+
+</body>
+</html>
