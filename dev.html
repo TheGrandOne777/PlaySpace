@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -514,6 +513,42 @@
                 align-items: flex-start;
             }
         }
+
+        /* PlaySpace Studio link section */
+
+        .studio-link-section {
+            text-align: center;
+            margin: 35px auto;
+            padding: 30px 20px;
+            background: #0d2242;
+            border: 1px solid #28466d;
+            border-radius: 9px;
+        }
+
+        .studio-link-section h2 {
+            color: #e6f1ff;
+            margin-top: 0;
+        }
+
+        .studio-link-section p {
+            color: #91afd2;
+            margin-bottom: 20px;
+        }
+
+        .studio-link-button {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #167447;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .studio-link-button:hover {
+            background: #208b57;
+        }
+
     </style>
 </head>
 
@@ -686,6 +721,18 @@
             </button>
         </div>
 
+    </section>
+
+    <!-- NEW: PLAYSPACE STUDIO BUTTON -->
+
+    <section class="studio-link-section">
+        <h2>Ready to Create Games?</h2>
+        <p>Launch PlaySpace Studio and start building your own games!</p>
+
+        <a href="PlaySpace Studio/indexstudio.html"
+           class="studio-link-button">
+            To Create Games, Click Here!
+        </a>
     </section>
 
 </main>
@@ -1029,7 +1076,7 @@
                 "Recognised instructions:\n" +
                 recognised.map(item => "• " + item).join("\n") +
                 "\n\nNote: This version checks syntax. It does not yet execute game actions.";
-            
+
             editorMessage.textContent = "Test successful";
         } else {
             output.textContent =
