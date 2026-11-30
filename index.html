@@ -7,40 +7,246 @@
     <title>PlaySpace</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #151525;
-            color: white;
+            margin: 0;
+            min-height: 100vh;
+            background: #07152f;
+            color: #e6f1ff;
             font-family: Arial, sans-serif;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(white 1px, transparent 1px),
+                radial-gradient(#8bbcff 1px, transparent 1px);
+            background-size: 75px 75px, 115px 115px;
+            background-position: 0 0, 35px 40px;
+            opacity: .35;
+        }
+
+        .planet {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .saturn {
+            width: 75px;
+            height: 75px;
+            right: 7%;
+            top: 25%;
+            background: linear-gradient(135deg, #f5d59b, #a87542);
+        }
+
+        .saturn::after {
+            content: "";
+            position: absolute;
+            width: 110px;
+            height: 25px;
+            border: 5px solid #d9b77c;
+            border-radius: 50%;
+            left: -22px;
+            top: 23px;
+            transform: rotate(-25deg);
+        }
+
+        .jupiter {
+            width: 90px;
+            height: 90px;
+            left: 4%;
+            bottom: 12%;
+            background: repeating-linear-gradient(
+                0deg,
+                #bd8964 0 12px,
+                #e2bc91 13px 24px
+            );
+        }
+
+        .neptune {
+            width: 60px;
+            height: 60px;
+            right: 12%;
+            bottom: 9%;
+            background: radial-gradient(circle at 30% 30%, #8bbcff, #174d9b);
+        }
+
+        .uranus {
+            width: 55px;
+            height: 55px;
+            left: 8%;
+            top: 18%;
+            background: radial-gradient(circle at 30% 30%, #c0f4ee, #438c9a);
+        }
+
+        header {
+            position: relative;
+            background: #0b2042;
+            border-bottom: 1px solid #24436c;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+            font-weight: bold;
+            color: #8bcaff;
+        }
+
+        .logo-symbol {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #8bcaff;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .account {
+            color: #a9c9ed;
+            font-size: 13px;
+        }
+
+        .file-menu {
+            position: relative;
+            background: #10294c;
+            padding: 13px 5%;
+            display: flex;
+            gap: 25px;
+            border-bottom: 1px solid #24436c;
+        }
+
+        .file-menu a {
+            color: #b9d5f5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .file-menu a:hover {
+            color: white;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 75px auto;
+            position: relative;
             text-align: center;
-            padding-top: 100px;
+        }
+
+        .welcome {
+            background: #0d2242;
+            border: 1px solid #28466d;
+            border-radius: 15px;
+            padding: 65px 25px;
         }
 
         h1 {
-            color: #8b7cff;
-            font-size: 55px;
+            font-size: clamp(35px, 6vw, 55px);
+            margin: 0 0 15px;
+            color: #a8d8ff;
         }
 
-        button {
-            background-color: #8b7cff;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 10px;
-            cursor: pointer;
+        .subtitle {
+            color: #a9c6e8;
             font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .dev-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 28px;
+            border-radius: 8px;
+            background: #2477c9;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dev-button:hover {
+            background: #3696ed;
+        }
+
+        footer {
+            position: relative;
+            text-align: center;
+            padding: 25px;
+            color: #6685aa;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .saturn, .jupiter, .neptune, .uranus {
+                opacity: .35;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Welcome to PlaySpace!</h1>
+    <div class="stars"></div>
 
-    <p>Create games. Play games. Share games.</p>
+    <div class="planet saturn"></div>
+    <div class="planet jupiter"></div>
+    <div class="planet neptune"></div>
+    <div class="planet uranus"></div>
 
-    <button onclick="alert('Welcome to PlaySpace!')">
-        Get Started
-    </button>
+    <header>
+        <div class="logo">
+            <div class="logo-symbol">P</div>
+            <div>Play<span>Space</span></div>
+        </div>
+
+        <div class="account">Welcome to PlaySpace</div>
+    </header>
+
+    <nav class="file-menu">
+        <a href="index.html">Home</a>
+        <a href="#">Games</a>
+        <a href="dev.html">Dev</a>
+        <a href="#">Help</a>
+    </nav>
+
+    <main>
+        <section class="welcome">
+            <h1>Welcome to PlaySpace</h1>
+
+            <p class="subtitle">
+                Discover games. Create worlds.
+                <br>
+                Your imagination is the limit.
+            </p>
+
+            <a href="dev.html" class="dev-button">
+                Enter Developer Section
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        PLAYSPACE · EXPLORE · CREATE · PLAY
+    </footer>
 
 </body>
 </html>
