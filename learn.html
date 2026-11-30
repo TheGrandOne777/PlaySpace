@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn PlayCode | PlaySpace</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #07152f;
+    color: #e6f1ff;
+}
+
+header {
+    height: 70px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0b1e3d;
+    border-bottom: 1px solid #24436b;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #b8cce8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #55b9ff;
+}
+
+.container {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    padding: 25px 15px;
+    background: #091a35;
+    border-right: 1px solid #24436b;
+}
+
+.sidebar h3 {
+    color: #7899c4;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-left: 12px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 11px 12px;
+    margin: 4px 0;
+    border-radius: 6px;
+    color: #b8cce8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #17365e;
+    color: #55b9ff;
+}
+
+main {
+    flex: 1;
+    max-width: 1050px;
+    padding: 55px 65px;
+}
+
+.eyebrow {
+    color: #55b9ff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.subtitle {
+    color: #a8bddb;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 700px;
+}
+
+.divider {
+    height: 1px;
+    background: #24436b;
+    margin: 35px 0;
+}
+
+h2 {
+    font-size: 25px;
+    margin-top: 35px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+p {
+    color: #b8cce8;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.info-card {
+    background: #102849;
+    border: 1px solid #24436b;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 25px 0;
+}
+
+.info-card h3 {
+    margin-top: 0;
+    color: #55b9ff;
+}
+
+.code-card {
+    background: #050e20;
+    border: 1px solid #24436b;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.code-header {
+    padding: 12px 16px;
+    background: #102849;
+    color: #91acd0;
+    font-size: 12px;
+    border-bottom: 1px solid #24436b;
+}
+
+pre {
+    padding: 20px;
+    overflow-x: auto;
+    color: #e6f1ff;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.purple { color: #c792ea; }
+.green { color: #7ee787; }
+.red { color: #ff7b72; }
+.orange { color: #ffb86c; }
+.blue { color: #79c0ff; }
+
+footer {
+    color: #7899c4;
+    font-size: 12px;
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #24436b;
+}
+
+@media (max-width: 750px) {
+    header {
+        padding: 0 15px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #24436b;
+    }
+
+    main {
+        padding: 30px 22px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ PlaySpace</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html">Games</a>
+        <a href="dev.html">Dev</a>
+        <a href="learn.html" class="active">Learn</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+    <h3>PLAYCODE GUIDE</h3>
+    <a href="#introduction" class="active">Introduction</a>
+    <a href="#structure">Basic Structure</a>
+    <a href="#functions">Functions</a>
+    <a href="#settings">Settings</a>
+    <a href="#actions">Actions & Sync</a>
+    <a href="#features">Features</a>
+    <a href="#objects">Objects & Data</a>
+    <a href="#mathematics">Mathematics</a>
+    <a href="#errors">Error Handling</a>
+
+    <h3>LEARN BY EXAMPLE</h3>
+    <a href="#examples">Code Examples</a>
+</aside>
+
+<main>
+
+<section id="introduction">
+    <div class="eyebrow">THE OFFICIAL PLAYCODE GUIDE</div>
+
+    <h1>Welcome to PlayCode.</h1>
+
+    <p class="subtitle">
+        Every great game begins with an idea.
+        PlayCode gives developers the tools to turn those ideas
+        into interactive experiences inside PlaySpace.
+    </p>
+
+    <div class="divider"></div>
+
+    <h2>What is PlayCode?</h2>
+
+    <p>
+        PlayCode is PlaySpace's programming language. It is designed
+        to let developers create instructions, manage game objects,
+        connect actions and control how their games behave.
+    </p>
+
+    <p>
+        Instead of manually controlling every part of a game,
+        developers write instructions that tell PlaySpace what
+        should happen and when it should happen.
+    </p>
+
+    <div class="info-card">
+        <h3>How does it work?</h3>
+        <p>
+            PlayCode instructions are written inside the PlaySpace
+            Development Environment. The PlayCode system checks
+            the instructions and, once execution is implemented,
+            interprets them to produce the intended game behaviour.
+        </p>
+    </div>
+
+    <h2>Understanding the language</h2>
+
+    <p>
+        PlayCode uses short commands. Each command has a specific
+        purpose, and different commands work together to create
+        more complex systems.
+    </p>
+
+    <p>
+        For example, <span class="purple">str</span> begins an
+        instruction sequence, <span class="orange">func</span>
+        defines a function, and <span class="purple">end</span>
+        marks the end of the sequence.
+    </p>
+
+    <div class="code-card">
+        <div class="code-header">Example.play — Basic Program</div>
+        <pre><span class="purple">str</span>
+<span class="orange">func</span> Walk
+<span class="purple">end</span></pre>
+    </div>
+
+    <p>
+        This is a simple example of PlayCode's structure.
+        We'll explore what each command does in the next chapters.
+    </p>
+</section>
+
+<div class="divider"></div>
+
+<section id="structure">
+    <h2>Basic Structure</h2>
+    <p>
+        PlayCode programs use a defined structure. The starter
+        command begins an instruction sequence, and the stop
+        command marks its end.
+    </p>
+    <div class="code-card">
+        <div class="code-header">Basic structure</div>
+        <pre><span class="purple">str</span>
+<span class="orange">func</span> MyFunction
+<span class="purple">end</span></pre>
+    </div>
+</section>
+
+<section id="functions">
+    <h2>Functions</h2>
+    <p>
+        Functions are named instruction groups. They can be used
+        to organise game behaviour and can eventually be connected
+        to actions inside a game.
+    </p>
+    <div class="code-card">
+        <div class="code-header">Function example</div>
+        <pre><span class="orange">func</span> Walk</pre>
+    </div>
+</section>
+
+<section id="settings">
+    <h2>Settings</h2>
+    <p>
+        Settings store values that your game can use.
+        These values can represent information such as health,
+        speed or other game data.
+    </p>
+    <div class="code-card">
+        <div class="code-header">Setting example</div>
+        <pre><span class="blue">sett</span> Max Health_100</pre>
+    </div>
+</section>
+
+<section id="actions">
+    <h2>Actions & Synchronisation</h2>
+    <p>
+        Actions connect PlayCode instructions to events or
+        behaviours in a game. Synchronisation helps establish
+        connections between the relevant components.
+    </p>
+</section>
+
+<section id="features">
+    <h2>Features</h2>
+    <p>
+        Features are intended to combine game information and
+        instructions to determine how parts of a game should behave.
+    </p>
+</section>
+
+<section id="objects">
+    <h2>Objects & Data</h2>
+    <p>
+        Objects represent entities inside a game. Their IDs connect
+        them to their corresponding Data folders, which describe
+        their appearance, size and associated behaviour.
+    </p>
+    <div class="code-card">
+        <div class="code-header">Object example</div>
+        <pre><span class="green">obj_Chest</span> #243
+<span class="green">folder_Chest</span></pre>
+    </div>
+</section>
+
+<section id="mathematics">
+    <h2>Mathematics</h2>
+    <p>
+        This chapter will explain how PlayCode handles calculations,
+        operators and numerical values once the mathematical
+        command system has been finalised.
+    </p>
+</section>
+
+<section id="errors">
+    <h2>Error Handling</h2>
+    <p>
+        Learn how PlayCode identifies problems in code, explains
+        what went wrong and helps developers correct their programs.
+    </p>
+</section>
+
+<section id="examples">
+    <h2>Code Examples</h2>
+    <p>
+        This section will eventually contain complete PlayCode
+        programs, with explanations of what each instruction does.
+    </p>
+</section>
+
+<footer>
+    PlaySpace Learning Centre · PlayCode Documentation
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
